@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Homes - Pet Adoption</title>
+
+  <style>
+    /* Basic styling - keeping it simple and clean */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fdf6ec;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      background-color: #ff9f43;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Filter section */
+    .filter-box {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    /* Grid for pet cards - learned flex-wrap recently, super helpful! */
+    .pet-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .pet-card {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .pet-card img, .pet-card video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .adopt-btn {
+      background-color: #10ac84;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .adopt-btn:hover {
+      background-color: #0e9673;
+    }
+
+    /* Adoption Form styling */
+    .form-section {
+      background: white;
+      max-width: 450px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .submit-btn {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+  .video-banner {
+  width: 100%;
+}
+
+.video-banner video {
+  width: 100%;
+  height: 750px;     /* Adjust height as needed (e.g., 500px or 80vh) */
+  object-fit: cover; /* Fills the width cleanly without stretching/squishing the video */    /* Removes the tiny white gap underneath videos */
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 Paws & Homes Adoption Center</h1>
+    <p>Find your new best friend today!</p>
+  </header>
+  <div class="video-banner">
+  <video autoplay muted loop playsinline>
+    <source src="v.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+  <!-- Filter Dropdowns -->
+  <div class="filter-box">
+    <div>
+      <label for="typeFilter">Pet Type:</label>
+      <select id="typeFilter" onchange="filterPets()">
+        <option value="all">All Pets</option>
+        <option value="dog">Dog</option>
+        <option value="cat">Cat</option>
+	<option value="Rat">Rat</option>
+<option value="Rabbit">Rabbit</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ageFilter">Age Group:</label>
+      <select id="ageFilter" onchange="filterPets()">
+        <option value="all">All Ages</option>
+        <option value="young">Young (Under 2 yrs)</option>
+        <option value="adult">Adult (2+ yrs)</option>
+      </select>
+    </div>
+  </div>
+  <!-- Pet Profiles Container -->
+  <div class="pet-container" id="petList">
+
+    <!-- Pet 1: Dog, Young (Uses <img>) -->
+    <div class="pet-card" data-type="dog" data-age="young">
+      <img src="dog.jpeg" alt="Bruno the Dog">
+      <h3>Bruno</h3>
+      <p><strong>Type:</strong> Dog | <strong>Age:</strong> 1 Year (Young)</p>
+      <p>Playful beagle who loves belly rubs and chasing tennis balls.</p>
+      <button class="adopt-btn" onclick="selectPet('Bruno')">Adopt Bruno</button>
+    </div>
+    <!-- Pet 4: Cat, Young (Uses <img>) -->
+    <div class="pet-card" data-type="cat" data-age="adult">
+      <img src="XX.jpeg" alt="Lussy the cat">
+      <h3>Lussy</h3>
+      <p><strong>Type:</strong> Cat | <strong>Age:</strong> 3 Years (Adult)</p>
+      <p>Calm, loves napping near sunny windows, and enjoys gentle pets.</p>
+      <button class="adopt-btn" onclick="selectPet('Lussy')">Adopt Lussy</button>
+    </div>
+
+    <!-- Pet 3: Dog, Adult (Uses <img>) -->
+    <div class="pet-card" data-type="dog" data-age="adult">
+      <img src="ram.jpeg" alt="Max the Dog">
+      <h3>Max</h3>
+      <p><strong>Type:</strong> Dog | <strong>Age:</strong> 4 Years (Adult)</p>
+      <p>Loyal golden retriever, already house-trained and super friendly.</p>
+      <button class="adopt-btn" onclick="selectPet('Max')">Adopt Max</button>
+    </div>
+
+    <!-- Pet 4: Cat, Young (Uses <img>) -->
+    <div class="pet-card" data-type="cat" data-age="young">
+      <img src="cat.jpeg" alt="Luna the Cat">
+      <h3>Luna</h3>
+      <p><strong>Type:</strong> Cat | <strong>Age:</strong> 8 Months (Young)</p>
+      <p>Curious little kitten who loves laser pointers and cardboard boxes.</p>
+      <button class="adopt-btn" onclick="selectPet('Luna')">Adopt Luna</button>
+    </div>
+	    <!-- Pet 5: rat, Young (Uses <img>) -->
+    <div class="pet-card" data-type="Rat" data-age="adult">
+      <img src="rat.jpeg" alt="rat pic">
+      <h3>lux</h3>
+      <p><strong>Type:</strong> Rat | <strong>Age:</strong>1 yr(old)</p>
+      <p>Tiny Lux, big brain, and ready to ride on your shoulder!</p>
+      <button class="adopt-btn" onclick="selectPet('Lux')">Adopt Lux</button>
+
+  </div>
+	    <!-- Pet 6:Rabbit, Young (Uses <img>) -->
+    <div class="pet-card" data-type="Rabbit" data-age="young">
+      <img src="rabbit.jpeg" alt="rabbit pic">
+      <h3>BunBun
+      </h3>
+      <p><strong>Type:</strong> Rabbit | <strong>Age:</strong>3 Months(young)</p>
+      <p>"Will work for carrots and head scratches,Small paws, big heart, looking for a forever burrow."</p>
+      <button class="adopt-btn" onclick="selectPet('BunBun')">Adopt BunBun</button>
+</div>
+	    <!-- Pet 7:Amastor, Young (Uses <img>) -->
+    <div class="pet-card" data-type="Rat" data-age="young">
+      <img src="amstor.jpeg" alt="amstor.pic">
+      <h3>Stuart</h3>
+      <p><strong>Type:</strong>Hamster | <strong>Age:</strong>3 Months(young)</p>
+      <p>"Pocket-sized best friend with cheeks full of love!.Professional wheel runner, snack enthusiast, and certified cutie"</p>
+      <button class="adopt-btn" onclick="selectPet('S')">Adopt Stuart</button>
+</div>
+</div>
+
+  <!-- Adoption Form -->
+  <div class="form-section" id="adoptionFormBox">
+    <h2>Adoption Application Form</h2>
+    <form id="adoptForm" onsubmit="validateForm(event)">
+      
+      <div class="form-group">
+        <label for="petName">Pet You Want to Adopt:</label>
+        <input type="text" id="petName" placeholder="Click an 'Adopt' button above or type name">
+      </div>
+
+      <div class="form-group">
+        <label for="userName">Your Full Name:</label>
+        <input type="text" id="userName" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label for="userEmail">Email Address:</label>
+        <input type="text" id="userEmail" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="userPhone">Phone Number (10 digits):</label>
+        <input type="text" id="userPhone" placeholder="9876543210">
+      </div>
+
+      <div class="form-group">
+        <label for="reason">Why do you want to adopt?</label>
+        <textarea id="reason" rows="3" placeholder="Tell us a bit about your home..."></textarea>
+      </div>
+
+      <p id="errorMsg" class="error"></p>
+      <button type="submit" class="submit-btn">Submit Application</button>
+    </form>
+  </div>
+
+  <script>
+    // 1. FILTER FUNCTION
+    function filterPets() {
+      const selectedType = document.getElementById("typeFilter").value;
+      const selectedAge = document.getElementById("ageFilter").value;
+      
+      // Grab all pet cards
+      const cards = document.querySelectorAll(".pet-card");
+
+      cards.forEach(function(card) {
+        // Read the custom data-type and data-age attributes we put in HTML
+        const petType = card.getAttribute("data-type");
+        const petAge = card.getAttribute("data-age");
+
+        // Check if card matches both filters
+        const typeMatch = (selectedType === "all" || selectedType === petType);
+        const ageMatch = (selectedAge === "all" || selectedAge === petAge);
+
+        if (typeMatch && ageMatch) {
+          card.style.display = "block"; // Show card
+        } else {
+          card.style.display = "none";  // Hide card
+        }
+      });
+    }
+
+    // Helper function: Auto-fills the pet's name in the form when you click "Adopt"
+    function selectPet(name) {
+      document.getElementById("petName").value = name;
+      // Smoothly scroll down to the form
+      document.getElementById("adoptionFormBox").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // 2. FORM VALIDATION FUNCTION
+    function validateForm(event) {
+      // Stop the page from refreshing when Submit is clicked
+      event.preventDefault();
+
+      const petName = document.getElementById("petName").value.trim();
+      const userName = document.getElementById("userName").value.trim();
+      const userEmail = document.getElementById("userEmail").value.trim();
+      const userPhone = document.getElementById("userPhone").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Clear old error messages
+      errorMsg.innerText = "";
+
+      // Check if any field is empty
+      if (petName === "" || userName === "" || userEmail === "" || userPhone === "" || reason === "") {
+        errorMsg.innerText = "Please fill out all fields before submitting!";
+        return;
+      }
+
+      // Simple email check (must have @ and .)
+      if (!userEmail.includes("@") || !userEmail.includes(".")) {
+        errorMsg.innerText = "Please enter a valid email address!";
+        return;
+      }
+
+      // Check if phone number is 10 digits and only numbers
+      if (userPhone.length !== 10 || isNaN(userPhone)) {
+        errorMsg.innerText = "Please enter a valid 10-digit phone number!";
+        return;
+      }
+
+      // If everything is good!
+      alert("Yay! Thank you " + userName + "! Your adoption request for " + petName + " has been submitted.");
+      document.getElementById("adoptForm").reset(); // Clear form
+    }
+  </script>
+
+</body>
+</html>
